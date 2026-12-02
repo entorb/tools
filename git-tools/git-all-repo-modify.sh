@@ -15,27 +15,23 @@ for D in */; do
   echo "==="
   cd "$D"
   git pull || true
+  # prek autoupdate --cooldown-days 7
+  prek run --all-files --quiet || true
+
   # Update pnpm to latest version
   # pnpm self-update
   #
   # prek run --all-files --quiet || true
   #
-  if [[ -f renovate.json ]]; then
-    git add renovate.json || true
-    git commit -m "renovate.json" || true
-    git push || true
-  fi
-
   # if [[ -f .github/dependabot.yml ]]; then
+  #   cp ../dependabot.yml .github/
   #   git add .github/dependabot.yml || true
-  #   git commit -m "dependabot.yml" || true
+  #   git commit -m "Dependabot (GH actions only), quarterly" || true
   #   git push || true
   # fi
 
   # python ../git-hist-cleanup.py
 
-  # git pull || true
-  # prek autoupdate --cooldown-days 7
   # prek run --all-files --quiet || true
   # prek run --all-files --quiet
   # if [[ $(git status --porcelain) ]]; then
@@ -43,9 +39,12 @@ for D in */; do
   #   git commit -m "cspell.config.yaml" || true
   #   git push || true
   # fi
-  # git add .pre-commit-config.yaml .github/workflows/*.yml cspell.config.yaml || true
-  # git commit -m "ryl: .pre-commit-config.yaml GH action, cspell.config.yaml" || true
-  # git push || true
+
+  if [[ -f .pre-commit-config.yaml ]]; then
+    git add .pre-commit-config.yaml || true
+    git commit -m ".pre-commit-config.yaml" || true
+    git push || true
+  fi
 
   # prek run --all-files --quiet
 
