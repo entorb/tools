@@ -41,6 +41,10 @@ FILES_DOC = [
     "apps/pum/AGENTS.md",
     "apps/voc/AGENTS.md",
     "packages/shared/AGENTS.md",
+    # Hedgewards
+    "PLAN.md",
+    "PROMPTS.md",
+    "",
 ]
 
 FILES_TOOLS = [
