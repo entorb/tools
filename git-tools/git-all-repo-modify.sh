@@ -18,6 +18,12 @@ for D in */; do
   # prek autoupdate --cooldown-days 7
   prek run --all-files --quiet || true
 
+  if [[ $(git status --porcelain) ]]; then
+    git add .github/workflows/check.yml || true
+    git commit -m "check.yml: drop cspell" || true
+    git push || true
+  fi
+
   # Update pnpm to latest version
   # pnpm self-update
   #
