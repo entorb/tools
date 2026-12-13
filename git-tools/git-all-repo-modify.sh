@@ -14,6 +14,7 @@ for D in */; do
   echo "=== $D ===="
   echo "==="
   cd "$D"
+  git checkout main || true
   git pull || true
   # prek autoupdate --cooldown-days 7
   prek run --all-files --quiet || true
@@ -90,8 +91,6 @@ for D in */; do
   # ../git-hist-cleanup.py
 
   # ../git-squash-same-message.sh
-  # git checkout main
-  # git pull
 
   # git checkout -- cspell-words.txt
   # echo shfmt >>cspell-words.txt
