@@ -18,9 +18,9 @@ REPOS_DIR = Path.home() / "GitHub"
 BACKUP_DIR_ZIP = REPOS_DIR / "zzz_backup"
 BACKUP_DIR_ZIP.mkdir(parents=True, exist_ok=True)
 
-DO_DOC = True
+DO_DOC = False
 DO_PACKAGES = True
-DO_TOOLS = True
+DO_TOOLS = False
 
 print(f"\n{DO_DOC=}\n{DO_PACKAGES=}\n{DO_TOOLS=}\n")
 
@@ -44,33 +44,38 @@ FILES_DOC = [
     # Hedgewards
     "PLAN.md",
     "PROMPTS.md",
-    "",
+    "scripts/AGENTS.md",
 ]
 
 FILES_TOOLS = [
-    ".gitattributes",
-    ".github",  # dir
-    ".github/dependabot.yml",
-    ".gitignore",
-    ".perltidyrc",
-    ".pre-commit-config.yaml",
-    ".rumdl.toml",
-    ".sonarcloud.properties",
-    ".sonarlint",  # dir
-    ".vscode",  # dir
+    # ".gitattributes",
+    # ".github",  # dir
+    # ".github/dependabot.yml",
+    # ".gitignore",
+    # ".perltidyrc",
+    # ".rumdl.toml",
+    # ".sonarcloud.properties",
+    # ".sonarlint",  # dir
+    # ".vscode",  # dir
     "biome.json",
-    "cspell-words-missing.txt",
-    "cspell.config.yaml",
-    "eslint.config.ts",
-    "knip.json",
-    "prek.toml",
-    "renovate.json",
-    "ruff.toml",
-    "scripts",  # dir
-    "sonar-project.properties",
+    # "cspell-words-missing.txt",
+    # "cspell.config.yaml",
+    # "eslint.config.ts",
+    # "knip.json",
+    # "prek.toml",
+    # "renovate.json",
+    # "ruff.toml",
+    # "scripts",  # dir
+    # "src/ui/setup/__tests__",
+    # "src/engine/__tests__",
+    # "src/engine/ai/__tests__",
+    # "src/data/__tests__",
+    # "src/engine/land/__tests__",
+    # "sonar-project.properties",
 ]
 
 FILES_PACKAGES = [
+    ".pre-commit-config.yaml",
     "package.json",
     "pnpm-workspace.yaml",
     "pyproject.toml",
