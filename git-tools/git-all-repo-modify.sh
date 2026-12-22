@@ -5,7 +5,7 @@ set -e
 
 for D in */; do
   # skip dirs starting with zzz_ as well as hpmor-de/
-  if [[ $D == zzz_*/ || $D == hpmor-de/ || $D == arduino-sensorics/ || $D == readout_MT681_electricity_meter/ ]]; then
+  if [[ $D == zzz_*/ || $D == hpmor-de/ || $D == arduino-sensorics/ || $D == readout_MT681_electricity_meter/ || $D == wickie/ ]]; then
     # || $D == korrekturleser/
     continue
   fi
@@ -20,8 +20,8 @@ for D in */; do
   prek run --all-files --quiet || true
 
   if [[ $(git status --porcelain) ]]; then
-    git add .github/workflows/check.yml || true
-    git commit -m "check.yml: drop cspell" || true
+    git add scripts/update.sh || true
+    git commit -m "update.sh" || true
     git push || true
   fi
 
@@ -47,11 +47,11 @@ for D in */; do
   #   git push || true
   # fi
 
-  if [[ -f .pre-commit-config.yaml ]]; then
-    git add .pre-commit-config.yaml || true
-    git commit -m ".pre-commit-config.yaml" || true
-    git push || true
-  fi
+  # if [[ -f .pre-commit-config.yaml ]]; then
+  #   git add .pre-commit-config.yaml || true
+  #   git commit -m ".pre-commit-config.yaml" || true
+  #   git push || true
+  # fi
 
   # prek run --all-files --quiet
 
